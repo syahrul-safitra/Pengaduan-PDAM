@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes: false;
+}
+
+/* Tema "pdam": nuansa biru air untuk Sistem Informasi Pengaduan PDAM Desa Pulau Aro */
+@plugin "daisyui/theme" {
+    name: "pdam";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-base-100: oklch(100% 0 0);
+    --color-base-200: oklch(97.6% 0.007 237);
+    --color-base-300: oklch(93.5% 0.013 237);
+    --color-base-content: oklch(27% 0.035 250);
+
+    --color-primary: oklch(52% 0.145 245);
+    --color-primary-content: oklch(98% 0.01 240);
+    --color-secondary: oklch(60% 0.11 205);
+    --color-secondary-content: oklch(98% 0.01 200);
+    --color-accent: oklch(78% 0.11 205);
+    --color-accent-content: oklch(25% 0.05 220);
+    --color-neutral: oklch(30% 0.045 250);
+    --color-neutral-content: oklch(96% 0.01 240);
+
+    --color-info: oklch(66% 0.13 237);
+    --color-info-content: oklch(98% 0.01 237);
+    --color-success: oklch(62% 0.14 158);
+    --color-success-content: oklch(98% 0.02 158);
+    --color-warning: oklch(80% 0.15 78);
+    --color-warning-content: oklch(30% 0.06 70);
+    --color-error: oklch(59% 0.2 25);
+    --color-error-content: oklch(98% 0.01 25);
+
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.875rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../../app/**/*.php";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Latar bergelombang halus untuk hero halaman publik */
+.bg-water {
+    background-image:
+        radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklch, var(--color-accent) 35%, transparent), transparent 70%),
+        radial-gradient(40rem 25rem at -10% 110%, color-mix(in oklch, var(--color-primary) 18%, transparent), transparent 70%);
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+}
